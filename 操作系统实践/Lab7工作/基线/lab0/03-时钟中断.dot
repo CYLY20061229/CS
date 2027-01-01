@@ -1,0 +1,31 @@
+digraph timer_journey {
+  graph [label="Lab0 · 一次用户态时钟中断：scause = 0x8000000000000005", labelloc=t,
+         fontname="PingFang SC", fontsize=18, bgcolor="white", rankdir=TB,
+         nodesep=0.38, ranksep=0.50, pad=0.22, splines=polyline];
+  node [shape=box, style="rounded,filled", color="#64748b", fillcolor="#f8fafc",
+        fontname="PingFang SC", fontsize=11, margin="0.15,0.08"];
+  edge [color="#64748b", arrowsize=0.65, fontname="PingFang SC", fontsize=10];
+
+  running [label="进程 P 在 U 态执行\n栈=P 用户栈 · 无内核自旋锁", fillcolor="#ecfdf5"];
+  hardware [label="时钟中断发生；硬件保存 sepc/sstatus/scause\n转 S 态，按 stvec 跳至 uservec\n此刻尚未自动保存全部通用寄存器"];
+  uservec [label="trampoline.S:uservec\n把通用寄存器存入 P.trapframe\n加载 P.kstack、内核 satp、hartid 后调用 usertrap\nS 态 · 进入 P 内核栈", fillcolor="#e0f2fe"];
+  usertrap [label="usertrap: stvec 改指 kernelvec\nP.trapframe.epc=sepc；devintr 识别时钟中断\nS 态 · P 内核栈 · 此处不持长期自旋锁"];
+  clockintr [label="clockintr: hart0 短暂持 tickslock\nticks++、wakeup(&ticks)，然后释放\n设置下一次 stimecmp；devintr 返回 2", fillcolor="#fff7ed"];
+  yield [label="yield: acquire(P.lock)，state RUNNING→RUNNABLE\nsched 要求只持 P.lock 且中断关闭\nS 态 · P 内核栈", fillcolor="#fff7ed"];
+  swtch_out [label="swtch 保存 P.context（ra/sp/s0–s11）\n载入 CPU.scheduler context\nS 态 · P 内核栈→调度器栈；P.lock 跨切换", fillcolor="#dbeafe"];
+  scheduler [label="scheduler 接过并释放 P.lock\n扫描 RUNNABLE，可能先运行别的 Q\nS 态 · 调度器栈", fillcolor="#dbeafe"];
+  choose_p [label="将来再次选中 P：持 P.lock，置 RUNNING\nswtch 载入 P.context\nS 态 · 调度器栈→P 内核栈", fillcolor="#dbeafe"];
+  resume [label="从 P 的 sched/swtch 返回；yield 释放 P.lock\nusertrap 继续执行 prepare_return\nS 态 · P 内核栈", fillcolor="#fff7ed"];
+  prepare [label="prepare_return: intr_off；stvec=uservec\n填 trapframe.kernel_*；sstatus.SPP=0, SPIE=1\nsepc=P.trapframe.epc（中断不 +4）\nS 态 · P 内核栈"];
+  note_epc [label="\n中断返回要重试/继续原 PC，故 sepc 不 +4；\necall 必须 +4 才不会再次陷入", shape=note,
+            style="filled", fillcolor="#fefce8", color="#a16207"];
+  { rank=same; prepare; note_epc; }
+  userret [label="trampoline.S:userret：切用户 satp\n从 trapframe 恢复通用寄存器\nS 态 · 恢复到 P 用户栈", fillcolor="#e0f2fe"];
+  sret [label="sret：恢复 U 态与中断前的用户 PC\nP 继续执行；栈=P 用户栈", fillcolor="#ecfdf5"];
+
+  running -> hardware -> uservec -> usertrap -> clockintr -> yield;
+  yield -> swtch_out -> scheduler;
+  choose_p -> resume -> prepare -> userret -> sret;
+  scheduler -> choose_p [label="Q 可以是 P；若先运行别的进程则稍后回来"];
+  prepare -> note_epc [style=dashed, arrowhead=none, constraint=false];
+}

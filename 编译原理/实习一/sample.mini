@@ -1,0 +1,8 @@
+program ex1;
+begin
+  i := 1;
+  while i <= 10 do
+    begin
+      if not i = 5 then i := i + 1
+    end
+end.

@@ -1,0 +1,30 @@
+digraph ER {
+  graph [rankdir=LR, bgcolor="white", pad=0.25, nodesep=0.45, ranksep=0.75,
+         fontname="PingFang SC", label="环球购跨境电商平台 ER 图", labelloc=t, fontsize=20];
+  node [shape=plain, fontname="PingFang SC", fontsize=10];
+  edge [color="#666666", fontname="PingFang SC", fontsize=9, arrowsize=0.7];
+
+  Seller [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#355C7D" BGCOLOR="#F4F7FB"><TR><TD><B>卖家</B></TD><TD><U>账号标识</U></TD><TD>店铺名称</TD></TR></TABLE>>];
+  Certification [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#355C7D" BGCOLOR="#F4F7FB"><TR><TD><B>企业认证</B></TD><TD><U>统一社会信用代码</U></TD><TD>企业名称</TD><TD>法定代表人</TD><TD>注册资本</TD></TR></TABLE>>];
+  Buyer [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#355C7D" BGCOLOR="#F4F7FB"><TR><TD><B>买家</B></TD><TD><U>买家编号</U></TD><TD>昵称</TD><TD>注册邮箱</TD></TR></TABLE>>];
+  Order [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#355C7D" BGCOLOR="#F4F7FB"><TR><TD><B>订单</B></TD><TD><U>订单编号</U></TD><TD>下单时间</TD><TD>收货地址</TD><TD>支付状态</TD></TR></TABLE>>];
+  Shipment [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#355C7D" BGCOLOR="#F4F7FB"><TR><TD><B>物流运单</B></TD><TD><U>运单编号</U></TD><TD>承运商</TD><TD>物流费用</TD></TR></TABLE>>];
+  Product [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#355C7D" BGCOLOR="#F4F7FB"><TR><TD><B>商品</B></TD><TD><U>商品编号</U></TD><TD>商品名称</TD><TD>商品毛重</TD><TD>申报价值</TD></TR></TABLE>>];
+  Site [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#355C7D" BGCOLOR="#F4F7FB"><TR><TD><B>站点</B></TD><TD><U>站点编号</U></TD><TD>站点名称</TD><TD>销售币种</TD></TR></TABLE>>];
+  Listing [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#B7791F" BGCOLOR="#FFF7E8"><TR><TD><B>上架批次</B></TD><TD><U>上架批次号</U></TD><TD>上架时间</TD><TD>销售价格</TD></TR></TABLE>>];
+  Warehouse [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#355C7D" BGCOLOR="#F4F7FB"><TR><TD><B>海外仓</B></TD><TD><U>仓库编号</U></TD><TD>仓库名称</TD><TD>所在国家</TD><TD>仓库地址</TD></TR></TABLE>>];
+  Inventory [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#B7791F" BGCOLOR="#FFF7E8"><TR><TD><B>库存</B></TD><TD><U>商品编号</U> FK</TD><TD><U>仓库编号</U> FK</TD><TD>当前库存数量</TD></TR></TABLE>>];
+  OrderItem [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#B7791F" BGCOLOR="#FFF7E8"><TR><TD><B>订单明细</B></TD><TD><U>订单编号</U> FK</TD><TD><U>商品编号</U> FK</TD></TR></TABLE>>];
+
+  Seller -> Certification [dir=both, arrowhead=tee, arrowtail=tee, label="提交 1:1"];
+  Seller -> Product [arrowhead=crow, arrowtail=tee, label="销售 1:N"];
+  Buyer -> Order [arrowhead=crow, arrowtail=tee, label="创建 1:N"];
+  Order -> Shipment [dir=both, arrowhead="odottee", arrowtail=tee, label="生成 1:0..1"];
+
+  Product -> Listing [arrowhead=crow, arrowtail=tee, label="对应 1:N"];
+  Site -> Listing [arrowhead=crow, arrowtail=tee, label="发生于 1:N"];
+  Product -> Inventory [arrowhead=crow, arrowtail=tee, label="库存记录 1:N"];
+  Warehouse -> Inventory [arrowhead=crow, arrowtail=tee, label="存放记录 1:N"];
+  Order -> OrderItem [arrowhead=crow, arrowtail=tee, label="包含 1:N"];
+  Product -> OrderItem [arrowhead=crow, arrowtail=tee, label="被订购 1:N"];
+}

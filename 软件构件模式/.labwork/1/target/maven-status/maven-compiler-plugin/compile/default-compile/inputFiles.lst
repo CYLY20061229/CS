@@ -1,0 +1,9 @@
+/Users/chenyang/Desktop/软件构件模式/.labwork/1/src/main/java/edu/course/library/App.java
+/Users/chenyang/Desktop/软件构件模式/.labwork/1/src/main/java/edu/course/library/external/LegacySmsClient.java
+/Users/chenyang/Desktop/软件构件模式/.labwork/1/src/main/java/edu/course/library/external/SmsNotifier.java
+/Users/chenyang/Desktop/软件构件模式/.labwork/1/src/main/java/edu/course/library/model/BookCopy.java
+/Users/chenyang/Desktop/软件构件模式/.labwork/1/src/main/java/edu/course/library/model/BorrowRecord.java
+/Users/chenyang/Desktop/软件构件模式/.labwork/1/src/main/java/edu/course/library/model/User.java
+/Users/chenyang/Desktop/软件构件模式/.labwork/1/src/main/java/edu/course/library/repository/InMemoryDatabase.java
+/Users/chenyang/Desktop/软件构件模式/.labwork/1/src/main/java/edu/course/library/service/LibraryService.java
+/Users/chenyang/Desktop/软件构件模式/.labwork/1/src/main/java/edu/course/library/service/Notifier.java

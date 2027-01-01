@@ -1,0 +1,33 @@
+digraph LexerDFA {
+  graph [rankdir=LR, bgcolor="white", pad=0.15, nodesep=0.25, ranksep=0.55, ratio=compress, size="10,4"];
+  node [shape=circle, fontname="Arial", fontsize=10, width=0.7, fixedsize=true];
+  edge [fontname="Arial", fontsize=9];
+
+  start [shape=point, width=0.12];
+  q0 [label="q0"];
+  qID [label="ID", shape=doublecircle];
+  qINT [label="INT", shape=doublecircle];
+  qPREFIX [label="prefix", shape=doublecircle];
+  qMULTI [label="multi", shape=doublecircle];
+  qLINE [label="line\ncomment", width=0.9];
+  qBRACE [label="brace\ncomment", width=0.95];
+  qSINGLE [label="single", shape=doublecircle, width=0.8];
+  qERROR [label="error", color="#9B1C1C", fontcolor="#9B1C1C", width=0.78];
+
+  start -> q0;
+  q0 -> qID [label="letter"];
+  qID -> qID [label="letter | digit"];
+  q0 -> qINT [label="digit"];
+  qINT -> qINT [label="digit"];
+  qINT -> qERROR [label="letter"];
+  q0 -> qPREFIX [label=": < > /"];
+  qPREFIX -> qMULTI [label="valid second char"];
+  qPREFIX -> qERROR [label="colon + other"];
+  qMULTI -> qLINE [label="token is //"];
+  qLINE -> qLINE [label="not newline"];
+  q0 -> qBRACE [label="{"];
+  qBRACE -> qBRACE [label="not }"];
+  qBRACE -> qMULTI [label="}"];
+  q0 -> qSINGLE [label="+ - * = ; , . ( )"];
+  q0 -> qERROR [label="other"];
+}

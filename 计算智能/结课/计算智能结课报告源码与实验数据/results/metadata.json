@@ -1,0 +1,35 @@
+{
+  "reference": [
+    551,
+    192
+  ],
+  "exact_hv": 10684,
+  "exact_nodes": 2669,
+  "exact_seconds": 0.03265649999957532,
+  "density": 0.1125,
+  "warehouse_cover_range": [
+    4,
+    16
+  ],
+  "point_cover_range": [
+    1,
+    9
+  ],
+  "cost_range": [
+    5,
+    58
+  ],
+  "risk_range": [
+    1,
+    19
+  ],
+  "correlation": -0.11378844989672872,
+  "scale": [
+    1247,
+    378
+  ],
+  "platform": "macOS-14.5-arm64-arm-64bit",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "openpyxl": "3.1.5"
+}

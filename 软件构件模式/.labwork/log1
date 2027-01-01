@@ -1,0 +1,70 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< edu.course:library-v0 >------------------------
+[INFO] Building library-v0 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ library-v0 ---
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ library-v0 ---
+[INFO] skip non existing resourceDirectory /Users/chenyang/Desktop/??????/.labwork/check1/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ library-v0 ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 10 source files with javac [debug release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ library-v0 ---
+[INFO] skip non existing resourceDirectory /Users/chenyang/Desktop/??????/.labwork/check1/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ library-v0 ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ library-v0 ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running edu.course.library.service.Class01ChallengeTest
+AUDIT: U borrowed B0
+AUDIT: U borrowed B1
+AUDIT: U borrowed B2
+AUDIT: U borrowed B3
+AUDIT: U borrowed B4
+AUDIT: U returned B0
+AUDIT: U borrowed B5
+AUDIT: U borrowed B
+AUDIT: U returned B
+AUDIT: U borrowed B0
+AUDIT: U borrowed B1
+AUDIT: U borrowed B2
+AUDIT: U borrowed B3
+AUDIT: U borrowed B4
+AUDIT: U borrowed B5
+AUDIT: U borrowed B6
+AUDIT: U borrowed B7
+AUDIT: U borrowed B8
+AUDIT: U borrowed B9
+AUDIT: U returned B0
+AUDIT: U borrowed B10
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.037 s -- in edu.course.library.service.Class01ChallengeTest
+[INFO] Running edu.course.library.service.LibraryServiceTest
+AUDIT: U001 borrowed B001
+AUDIT: U001 borrowed B001
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in edu.course.library.service.LibraryServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ library-v0 ---
+[INFO] Building jar: /Users/chenyang/Desktop/??????/.labwork/check1/target/library-v0-1.0-SNAPSHOT.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.871 s
+[INFO] Finished at: 2026-12-29T19:40:14+08:00
+[INFO] ------------------------------------------------------------------------

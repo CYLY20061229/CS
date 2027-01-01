@@ -1,0 +1,23 @@
+package edu.course.library;
+
+public class BookCopy {
+    private final String id;
+    private boolean available = true;
+
+    public BookCopy(String id) { this.id = id; }
+    public String getId() { return id; }
+    public boolean isAvailable() { return available; }
+
+    void requireAvailable() {
+        if (!available) throw new IllegalStateException("Book unavailable");
+    }
+
+    public void borrow() {
+        requireAvailable();
+        available = false;
+    }
+
+    public void returnCopy() {
+        available = true;
+    }
+}

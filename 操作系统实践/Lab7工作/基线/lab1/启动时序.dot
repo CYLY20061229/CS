@@ -1,0 +1,19 @@
+digraph startup {
+  graph [label="Lab1 启动时序 · 2024302111036", labelloc=t, fontsize=20,
+         fontname="PingFang SC", rankdir=LR, bgcolor="white", nodesep=0.45,
+         ranksep=0.62, pad=0.2];
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc",
+        color="#64748b", fontname="PingFang SC", fontsize=11];
+  edge [color="#475569", fontname="PingFang SC", fontsize=10];
+
+  reset [label="QEMU 复位代码\nPC=0x1000 · M 态", fillcolor="#e0f2fe"];
+  entry [label="_entry · 0x80000000\nMIE=0, mie=0\n只允许 hart0 继续", fillcolor="#e0f2fe"];
+  stack [label="sp=boot_stack_top\nmtvec=machine_trap\n8 KiB 栈 · M 态", fillcolor="#e0f2fe"];
+  start [label="start() · M 态\nMPP=S, mepc=main\ndelegation, satp=0, PMP=RWX", fillcolor="#fff7ed"];
+  transition [label="mret\nM → S", shape=diamond, fillcolor="#fef9c3"];
+  main [label="main() · S 态\nUART0 轮询 + 协议 1", fillcolor="#dcfce7"];
+  park [label="hart ≠ 0\npark / wfi", fillcolor="#f1f5f9"];
+
+  reset -> entry -> stack -> start -> transition -> main;
+  entry -> park [label="从核", style=dashed];
+}

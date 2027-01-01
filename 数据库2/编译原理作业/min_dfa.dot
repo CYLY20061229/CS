@@ -1,0 +1,12 @@
+digraph MinDFA {
+  graph [rankdir=LR, bgcolor="white", margin=0.05];
+  node [shape=circle, color="black", fontcolor="black", fontname="Times New Roman", fontsize=15, width=0.65, fixedsize=true];
+  edge [color="black", fontcolor="black", fontname="Times New Roman", fontsize=13, arrowsize=0.75];
+  start [shape=point, width=0.08];
+  P [shape=doublecircle, label="[AC]"];
+  Q [label="[B]"];
+  start -> P;
+  P -> P [label="b"];
+  P -> Q [label="a"];
+  Q -> P [label="b"];
+}

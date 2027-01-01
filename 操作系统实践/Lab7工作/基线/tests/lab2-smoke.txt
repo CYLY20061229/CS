@@ -1,0 +1,10 @@
+# 非法系统调用测试
+SEND badecall
+EXPECT TEST-1 PASS
+EXPECT sh> 
+
+# 32 字节行缓冲的超长行测试
+SEND bufstorm
+REPEAT 4 abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+EXPECT BUFSTORM lines=4 bytes=128
+EXPECT sh> 

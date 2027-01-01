@@ -1,0 +1,27 @@
+diff --git a/kernel/trap.c b/kernel/trap.c
+index 5074d23..26aa518 100644
+--- a/kernel/trap.c
++++ b/kernel/trap.c
+@@ -107,13 +107,21 @@ devintr(void)
+   return 0;
+ }
+ 
++#define LAB7_REPRO 1
++static volatile int inject = LAB7_REPRO;
+ static void
+ prepare_return(void)
+ {
+   struct proc *p = myproc();
+-  intr_off();
++  int probe = p->name[0]=='h' && p->name[1]=='i' && p->trapframe->a7==11 && intr_get();
++  if (!probe || !inject) intr_off();
+   uint64 trampoline_uservec = TRAMPOLINE + (uservec - trampoline);
++  if (probe) printf("F05 pid=%d sie=%d old=%lx next=%lx\n",p->pid,intr_get(),r_stvec(),trampoline_uservec);
+   w_stvec(trampoline_uservec);
++  if (probe) {
++    uint64 until = r_time()+600000;
++    while(r_time()<until) asm volatile("nop");
++  }
+   p->trapframe->kernel_satp = MAKE_SATP(kernel_pagetable);
+   p->trapframe->kernel_sp = p->kstack + PGSIZE;
+   p->trapframe->kernel_trap = (uint64)usertrap;

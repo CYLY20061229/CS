@@ -1,0 +1,46 @@
+数据库系统课程作业实际运行结果
+运行日期：2026-11-25
+
+一、初始化数据库
+{
+  "backend": "duckdb",
+  "status": "ok"
+}
+
+二、导入 course.csv
+{
+  "rows": 12
+}
+
+三、生成测试数据
+{
+  "students": 500,
+  "friendships": 5000,
+  "average_friends": 20.0
+}
+
+四、好友推荐结果示例（共同好友数等于 3，且双方不是好友）
+{
+  "student_a": "S0001",
+  "name_a": "金子雨",
+  "student_b": "S0019",
+  "name_b": "褚子琪",
+  "common_friends": 3
+}
+
+五、7 天内累计转账达到 1000 元的账户
+{
+  "sender_id": "S0001",
+  "student_name": "金子雨",
+  "transfer_count": 4,
+  "total_amount": "1360.00"
+}
+
+六、7 天内向同一账户转账至少 3 次（显示最近 3 笔）
+账户对：S0001 -> S0002
+总次数：4
+最近三笔金额：410.00、350.00、320.00
+
+七、自动化测试
+1 passed in 5.34s
+

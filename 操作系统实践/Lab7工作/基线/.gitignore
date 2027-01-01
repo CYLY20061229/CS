@@ -1,0 +1,11 @@
+.DS_Store
+kernel/*.o
+kernel/*.d
+kernel/kernel
+kernel/userimg.S
+user/usys.S
+user-flat/
+*.log
+/fs.img
+/mkfs/mkfs
+/user/_*

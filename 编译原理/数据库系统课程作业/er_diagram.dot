@@ -1,0 +1,24 @@
+digraph ER {
+    graph [rankdir=LR, bgcolor="white", pad=0.3, nodesep=0.65, ranksep=0.9, label="在线大学生选课系统 E-R 图", labelloc=t, fontsize=22, fontname="Arial"];
+    node [shape=record, style="rounded,filled", color="#245B78", fillcolor="#EAF4F8", fontname="Arial", fontsize=11];
+    edge [color="#4D7184", fontname="Arial", fontsize=10];
+
+    Department [label="{院系 Department|院系编号 PK\l名称\l}"];
+    Student [label="{学生 Student|学号 PK\l姓名\l出生日期\l身份证号 UK\l地址\l余额\l院系编号 FK\l}"];
+    Course [label="{课程 Course|课程号 PK\l课程名称\l学分\l开课院系 FK\l}"];
+    Enrollment [label="{选课 Enrollment|学号 PK, FK\l课程号 PK, FK\l成绩\l选课时间\l}", fillcolor="#FFF4D8", color="#A96B00"];
+    Friendship [label="{好友 Friendship|学生A PK, FK\l学生B PK, FK\l成为好友时间\l}", fillcolor="#FFF4D8", color="#A96B00"];
+    Message [label="{消息 Message|消息编号 PK\l发送者 FK\l接收者 FK\l内容\l发送时间\l}"];
+    Transfer [label="{转账 Transfer|转账编号 PK\l转出者 FK\l接收者 FK\l金额\l转账时间\l备注\l}"];
+    Login [label="{登录记录 LoginLog|登录编号 PK\l学号 FK\l登录时间\l}"];
+
+    Department -> Student [label="1:N  所属"];
+    Department -> Course [label="1:N  开设"];
+    Student -> Enrollment [label="1:N"];
+    Course -> Enrollment [label="1:N"];
+    Student -> Friendship [label="M:N  好友关系"];
+    Student -> Message [label="1:N  发送/接收"];
+    Student -> Transfer [label="1:N  转出/转入"];
+    Student -> Login [label="1:N  登录"];
+}
+

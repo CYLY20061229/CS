@@ -1,0 +1,7 @@
+1.此版本为“Cisco Packet Tracer 6.2 for Windows Student Version”
+
+2.更改中文语言步骤：
+
+(1)复制“Chinese.ptl”，到安装程序目录的“Language”文件夹中；
+
+(2)菜单栏打开Options>Preferences，Interface选项卡下的“Select Language”选择“Chinese.ptl”然后点击右下角的【Change Language】。

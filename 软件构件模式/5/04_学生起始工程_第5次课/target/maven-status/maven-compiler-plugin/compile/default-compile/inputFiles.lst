@@ -1,0 +1,17 @@
+/Users/chenyang/Desktop/软件构件模式/5/04_学生起始工程_第5次课/src/main/java/edu/course/creation/Booking.java
+/Users/chenyang/Desktop/软件构件模式/5/04_学生起始工程_第5次课/src/main/java/edu/course/creation/BookingJob.java
+/Users/chenyang/Desktop/软件构件模式/5/04_学生起始工程_第5次课/src/main/java/edu/course/creation/BookingKitFactory.java
+/Users/chenyang/Desktop/软件构件模式/5/04_学生起始工程_第5次课/src/main/java/edu/course/creation/BookingKitService.java
+/Users/chenyang/Desktop/软件构件模式/5/04_学生起始工程_第5次课/src/main/java/edu/course/creation/BookingRequest.java
+/Users/chenyang/Desktop/软件构件模式/5/04_学生起始工程_第5次课/src/main/java/edu/course/creation/BookingService.java
+/Users/chenyang/Desktop/软件构件模式/5/04_学生起始工程_第5次课/src/main/java/edu/course/creation/Checklist.java
+/Users/chenyang/Desktop/软件构件模式/5/04_学生起始工程_第5次课/src/main/java/edu/course/creation/Class05Application.java
+/Users/chenyang/Desktop/软件构件模式/5/04_学生起始工程_第5次课/src/main/java/edu/course/creation/EquipmentBookingJob.java
+/Users/chenyang/Desktop/软件构件模式/5/04_学生起始工程_第5次课/src/main/java/edu/course/creation/EquipmentChecklist.java
+/Users/chenyang/Desktop/软件构件模式/5/04_学生起始工程_第5次课/src/main/java/edu/course/creation/EquipmentKitFactory.java
+/Users/chenyang/Desktop/软件构件模式/5/04_学生起始工程_第5次课/src/main/java/edu/course/creation/EquipmentPermit.java
+/Users/chenyang/Desktop/软件构件模式/5/04_学生起始工程_第5次课/src/main/java/edu/course/creation/Permit.java
+/Users/chenyang/Desktop/软件构件模式/5/04_学生起始工程_第5次课/src/main/java/edu/course/creation/RoomBookingJob.java
+/Users/chenyang/Desktop/软件构件模式/5/04_学生起始工程_第5次课/src/main/java/edu/course/creation/RoomChecklist.java
+/Users/chenyang/Desktop/软件构件模式/5/04_学生起始工程_第5次课/src/main/java/edu/course/creation/RoomKitFactory.java
+/Users/chenyang/Desktop/软件构件模式/5/04_学生起始工程_第5次课/src/main/java/edu/course/creation/RoomPermit.java

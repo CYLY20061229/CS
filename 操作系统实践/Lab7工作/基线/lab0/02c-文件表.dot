@@ -1,0 +1,23 @@
+digraph file_snapshot {
+  graph [label="Lab0 · echo 的 stdout 引用链（exec 完成时）", labelloc=t,
+         fontname="PingFang SC", fontsize=18, bgcolor="white", rankdir=LR,
+         nodesep=0.42, ranksep=0.65, pad=0.24, splines=polyline];
+  node [shape=box, style="rounded,filled", color="#64748b", fillcolor="#f8fafc",
+        fontname="PingFang SC", fontsize=11, margin="0.15,0.10"];
+  edge [color="#64748b", arrowsize=0.65, fontname="PingFang SC", fontsize=10];
+
+  initfd [label="init.ofile[0/1/2]\nopen console + dup 两次", fillcolor="#eff6ff"];
+  shfd [label="shell.ofile[0/1/2]\n从 init 经 fork/filedup 继承", fillcolor="#f0fdf4"];
+  echofd [label="echo.ofile[0/1/2]\n从 shell 经 fork/filedup 继承\nexec 不关闭这些描述符", fillcolor="#fff7ed"];
+  file [label="共享 struct file F\ntype=FD_DEVICE\nreadable=1, writable=1\nmajor=CONSOLE=1\nref=9（本选定截面）", fillcolor="#fdf2f8"];
+  inode [label="F.ip → 内存 inode\n/console · type=T_DEVICE\nmajor=1, minor=0", fillcolor="#fdf2f8"];
+  devsw [label="devsw[1].write\n= consolewrite", fillcolor="#e0f2fe"];
+  uart [label="uartwrite → UART THR\n屏幕出现 hi + 换行", fillcolor="#ecfdf5"];
+
+  initfd -> file [label="三个指针"];
+  shfd -> file [label="三个指针"];
+  echofd -> file [label="三个指针；fd=1 是 stdout"];
+  file -> inode [label="ip 引用"];
+  file -> devsw [label="filewrite 按 major 分发"];
+  devsw -> uart;
+}

@@ -1,0 +1,18 @@
+digraph memory {
+  graph [label="Lab1 物理地址布局 · 非按比例", labelloc=t, fontsize=20,
+         fontname="PingFang SC", rankdir=TB, bgcolor="white", nodesep=0.25,
+         ranksep=0.3, pad=0.2];
+  node [shape=record, style=filled, fillcolor="#f8fafc", color="#64748b",
+        fontname="PingFang SC", fontsize=11];
+  edge [style=invis];
+
+  rom [label="0x00001000 | QEMU 复位 ROM（M 态入口）", fillcolor="#e0f2fe"];
+  uart [label="0x10000000 | UART 16550 MMIO（THR +0, LSR +5）", fillcolor="#fef9c3"];
+  text [label="0x80000000 | _entry / .text（DRAM 起点）", fillcolor="#dcfce7"];
+  rodata [label="随后 | .rodata 常量字符串"];
+  data [label="随后 | .data 已初始化数据"];
+  bss [label="随后 | .bss 变量与 boot_stack[8192]", fillcolor="#e0f2fe"];
+  end [label="kernel_end | 内核末尾", fillcolor="#f1f5f9"];
+
+  rom -> uart -> text -> rodata -> data -> bss -> end;
+}

@@ -1,0 +1,9 @@
+edu/course/library/User.class
+edu/course/library/BaselineChecks.class
+edu/course/library/LegacySmsClient.class
+edu/course/library/BorrowService.class
+edu/course/library/BorrowRecord.class
+edu/course/library/InMemoryDatabase.class
+edu/course/library/BookCopy.class
+edu/course/library/App.class
+edu/course/library/BaselineChecks$Fixture.class

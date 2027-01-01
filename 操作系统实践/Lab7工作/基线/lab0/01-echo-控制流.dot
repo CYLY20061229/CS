@@ -1,0 +1,61 @@
+digraph echo_lifecycle {
+  graph [label="Lab0 · echo hi 的全系统控制流（单核、前台、无重定向）", labelloc=t,
+         fontsize=20, fontname="PingFang SC", bgcolor="white", rankdir=TB,
+         nodesep=0.34, ranksep=0.52, splines=polyline, pad=0.22];
+  node [shape=box, style="rounded,filled", color="#607089", fillcolor="#f8fafc",
+        fontname="PingFang SC", fontsize=11, margin="0.16,0.09"];
+  edge [color="#53677d", arrowsize=0.65, fontname="PingFang SC", fontsize=10];
+
+  subgraph cluster_input {
+    label="① Shell 等待输入与 UART 唤醒";
+    fontname="PingFang SC"; fontsize=14; color="#cbd5e1"; style=rounded;
+    sh_read [label="Shell: getcmd → gets → read(0,1字节)\nU态 · Shell用户栈 · 无自旋锁"];
+    read_trap [label="read桩: a7=SYS_read → ecall → uservec\nU→S · 保存trapframe → Shell内核栈"];
+    read_kernel [label="usertrap → syscall → sys_read\n→ fileread → consoleread\nS态 · Shell内核栈"];
+    sh_sleep [label="缓冲区未形成整行: sleep_prepare(&cons.r)\n释放cons.lock → sleep → SLEEPING\nS态 · Shell内核栈；sched时仅持Shell p->lock", fillcolor="#fff7ed"];
+    note_sleep [label="\n先登记 chan 再释放 cons.lock；\n若唤醒抢在 sleep 前，chan 已清零，\nsleep 会直接返回", shape=note, style="filled", fillcolor="#fefce8", color="#a16207"];
+    sched_idle [label="swtch → scheduler / wfi\nS态 · 调度器栈 · 接过并释放Shell p->lock", fillcolor="#eff6ff"];
+    uart_irq [label="UART输入中断 → kernelvec/kerneltrap\n→ devintr → uartintr → consoleintr\nS态 · 当前内核/调度器栈（本路径为调度器栈）"];
+    wake [label="consoleintr: cons.lock保护缓冲区\n回显键入字符；回车后wakeup(&cons.r)\n释放cons.lock；Shell变为RUNNABLE", fillcolor="#fff7ed"];
+    sh_resume [label="scheduler选中Shell → read返回整行\nuserret/sret → getcmd得到 echo hi\nS→U · 调度器栈→Shell内核栈→用户栈"];
+    { rank=same; sh_sleep; note_sleep; }
+  }
+
+  subgraph cluster_fork {
+    label="② Shell 创建 echo 进程";
+    fontname="PingFang SC"; fontsize=14; color="#cbd5e1"; style=rounded;
+    sh_fork [label="Shell main → fork1 → fork系统调用\nU→S · Shell用户栈→内核栈"];
+    kfork [label="sys_fork → kfork: uvmcopy、复制trapframe\nfiledup继承0/1/2；子a0=0，父a0=子PID\nS态 · Shell内核栈 · 短时持相应进程/文件锁"];
+    parent_wait [label="父Shell: wait(0)；无已退出子进程则睡眠\nU→S · Shell内核栈→调度器栈\nwait_lock检查；sleep前释放，仅p->lock跨swtch", fillcolor="#fff7ed"];
+    child_exec [label="子进程: runcmd(EXEC) → exec(\"echo\",argv)\nU→S · 子用户栈→子内核栈"];
+    kexec [label="sys_exec → kexec: 装载ELF、建新页表/栈\n提交p->pagetable与epc；释放旧页表\nS态 · 子进程内核栈；旧Shell镜像不再执行"];
+    note_exec [label="\n失败时未提交新页表，旧镜像仍有效；\n成功后才释放旧页表，ofile 不替换", shape=note,
+               style="filled", fillcolor="#fefce8", color="#a16207"];
+    { rank=same; kexec; note_exec; }
+  }
+
+  subgraph cluster_output {
+    label="③ echo 输出 hi 与换行";
+    fontname="PingFang SC"; fontsize=14; color="#cbd5e1"; style=rounded;
+    echo_main [label="userret/sret → 新镜像start → echo.main\nU态 · echo用户栈 · 无自旋锁"];
+    echo_write [label="write(1,\"hi\",2)，再write(1,\"\\n\",1)\n各自经usys桩ecall → uservec/usertrap\nU→S · echo用户栈→内核栈"];
+    write_kernel [label="syscall → sys_write → filewrite(FD_DEVICE)\n→ devsw[1].write → consolewrite → uartwrite\nS态 · echo内核栈；tx_lock是睡眠锁"];
+    uart_out [label="UART LSR_TX_IDLE → 写THR寄存器\n若忙可sleep，发送中断uartintr唤醒\n屏幕显示 hi 与换行", fillcolor="#f0fdf4"];
+  }
+
+  subgraph cluster_exit {
+    label="④ 退出与回收";
+    fontname="PingFang SC"; fontsize=14; color="#cbd5e1"; style=rounded;
+    exit_call [label="echo: exit(0) → sys_exit → kexit\nU→S · echo用户栈→内核栈"];
+    zombie [label="fileclose逐个减少引用；state=ZOMBIE\nwakeup(父Shell) → sched，不再返回echo\nS态 · echo内核栈→调度器栈；p->lock跨swtch", fillcolor="#fff7ed"];
+    reap [label="Shell被调度；wait发现ZOMBIE并freeproc\n返回主循环，再显示 $ 提示符\nS→U · 调度器栈→Shell内核栈→用户栈"];
+  }
+
+  sh_read -> read_trap -> read_kernel -> sh_sleep -> sched_idle -> uart_irq -> wake -> sh_resume;
+  sh_resume -> sh_fork -> kfork -> parent_wait -> child_exec -> kexec -> echo_main;
+  echo_main -> echo_write -> write_kernel -> uart_out -> exit_call -> zombie -> reap;
+  parent_wait -> reap [style=dashed, color="#b45309", constraint=false,
+                       label="被子进程exit唤醒后继续"];
+  sh_sleep -> note_sleep [style=dashed, arrowhead=none, constraint=false];
+  kexec -> note_exec [style=dashed, arrowhead=none, constraint=false];
+}

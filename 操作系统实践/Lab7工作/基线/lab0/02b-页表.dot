@@ -1,0 +1,32 @@
+digraph echo_pagetable {
+  graph [label="Lab0 · echo 用户页表快照（当前已构建 user/_echo）", labelloc=t,
+         fontname="PingFang SC", fontsize=18, bgcolor="white", rankdir=TB,
+         nodesep=0.42, ranksep=0.62, pad=0.24, splines=polyline];
+  node [shape=box, style="rounded,filled", color="#64748b", fillcolor="#f8fafc",
+        fontname="PingFang SC", fontsize=11, margin="0.15,0.10"];
+  edge [color="#64748b", arrowsize=0.65, fontname="PingFang SC", fontsize=10];
+
+  root [label="PT_echo 根页表（Sv39）\nL2；非叶项 V=1，无 R/W/X", fillcolor="#e0f2fe"];
+  low1 [label="L2[0] → L1[0]\n低地址用户镜像"];
+  low0 [label="L0 叶 PTE（每项 4 KiB）"];
+  high1 [label="L2[255] → L1[511]\n用户地址空间顶部特殊映射"];
+  high0 [label="L0 叶 PTE（每项 4 KiB）"];
+  root -> low1 -> low0;
+  root -> high1 -> high0;
+
+  text [label="L0[0] · 0x0000–0x0fff\nELF .text/.rodata · V R X U\nELF 入口 0x7c", fillcolor="#ecfdf5"];
+  data [label="L0[1] · 0x1000–0x1fff\nELF .data/.bss · V R W U", fillcolor="#ecfdf5"];
+  guard [label="L0[2] · 0x2000–0x2fff\n栈 guard · V R W，U=0\n有物理页，但用户不能访问", fillcolor="#fef3c7"];
+  stack [label="L0[3] · 0x3000–0x3fff\n用户栈（argv 在其中）· V R W U\n此刻 sz=0x4000", fillcolor="#ecfdf5"];
+  heap [label="未来堆增长从 0x4000 起\n此刻无独立已分配堆页", style="rounded,dashed", fillcolor="white"];
+  trapframe [label="L0[510] · 0x3fffffe000–0x3fffffefff\nTRAPFRAME · V R W，U=0\n每进程独立物理页", fillcolor="#ede9fe"];
+  trampoline [label="L0[511] · 0x3ffffff000–0x3fffffffff\nTRAMPOLINE · V R X，U=0\n映射共享的 trampoline 代码物理页", fillcolor="#ede9fe"];
+
+  low0 -> text;
+  low0 -> data;
+  low0 -> guard;
+  low0 -> stack;
+  stack -> heap [style=dashed, label="地址向上（仅未来）"];
+  high0 -> trapframe;
+  high0 -> trampoline;
+}

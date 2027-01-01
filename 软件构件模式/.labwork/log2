@@ -1,0 +1,33 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< edu.course:library-class02 >---------------------
+[INFO] Building library-class02 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ library-class02 ---
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ library-class02 ---
+[INFO] skip non existing resourceDirectory /Users/chenyang/Desktop/??????/.labwork/check2/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ library-class02 ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 12 source files with javac [debug release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ library-class02 ---
+[INFO] skip non existing resourceDirectory /Users/chenyang/Desktop/??????/.labwork/check2/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ library-class02 ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ library-class02 ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ library-class02 ---
+[INFO] Building jar: /Users/chenyang/Desktop/??????/.labwork/check2/target/library-class02-1.0-SNAPSHOT.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.084 s
+[INFO] Finished at: 2026-12-29T19:40:17+08:00
+[INFO] ------------------------------------------------------------------------

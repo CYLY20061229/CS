@@ -1,0 +1,9 @@
+edu/course/library/service/LibraryService.class
+edu/course/library/model/User.class
+edu/course/library/service/Notifier.class
+edu/course/library/external/LegacySmsClient.class
+edu/course/library/external/SmsNotifier.class
+edu/course/library/repository/InMemoryDatabase.class
+edu/course/library/model/BorrowRecord.class
+edu/course/library/App.class
+edu/course/library/model/BookCopy.class

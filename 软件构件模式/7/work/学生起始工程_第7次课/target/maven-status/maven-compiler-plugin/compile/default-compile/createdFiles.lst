@@ -1,0 +1,11 @@
+edu/course/practice/demo/LambdaDemo.class
+edu/course/practice/demo/DirectDemo.class
+edu/course/practice/business/EquipmentService.class
+edu/course/practice/business/EquipmentServiceImpl.class
+edu/course/practice/demo/TemplateDemo.class
+edu/course/practice/business/VenueServiceImpl.class
+edu/course/practice/demo/ReflectionTask.class
+edu/course/practice/business/VenueService.class
+edu/course/practice/demo/ProxyTask.class
+edu/course/practice/proxy/ProxySupport.class
+edu/course/practice/proxy/StudentHandler.class
